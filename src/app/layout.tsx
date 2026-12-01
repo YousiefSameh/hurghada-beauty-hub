@@ -11,7 +11,8 @@ import { getLocalBusinessSchema } from '@/lib/seo/schema';
 import Navbar from '@/components/organisms/navbar';
 import FloatingBtns from '@/components/molecules/FloatingBtn';
 import Footer from '@/components/organisms/footer';
-import { headers } from 'next/headers'; // استيراد الـ headers لقراءة اللغة
+import { headers } from 'next/headers';
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ['latin'],
@@ -72,6 +73,7 @@ export default async function LocaleLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
+          <Analytics/>
         </AppProviders>
       </body>
     </html>
